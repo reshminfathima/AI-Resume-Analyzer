@@ -1,0 +1,226 @@
+:root {
+    --brand: #176c6b;
+    --brand-dark: #123f44;
+    --accent: #2f80ed;
+    --success: #1f8f5f;
+    --warning: #d79521;
+    --danger: #c2413a;
+    --ink: #1d2730;
+    --surface: #f4f7f9;
+    --line: #dce5e8;
+}
+
+body {
+    color: var(--ink);
+    background: var(--surface);
+    font-size: 0.98rem;
+}
+
+.navbar {
+    background: var(--brand-dark);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand);
+    --bs-btn-hover-border-color: var(--brand);
+}
+
+.hero-band {
+    background: linear-gradient(120deg, #123f44 0%, #195b62 54%, #2f7a73 100%);
+    color: #fff;
+    padding: 5rem 0;
+}
+
+.page-band {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 3rem 0;
+}
+
+.feature-card,
+.metric-card,
+.result-panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    height: 100%;
+    box-shadow: 0 10px 30px rgba(18, 63, 68, 0.06);
+}
+
+.feature-card,
+.metric-card {
+    padding: 1.25rem;
+}
+
+.result-panel {
+    padding: 1.5rem;
+}
+
+.score-circle {
+    width: 9rem;
+    height: 9rem;
+    margin-inline: auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: conic-gradient(var(--accent) 0 var(--score), #e8eef0 var(--score) 100%);
+    color: var(--brand-dark);
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+.score-circle::before {
+    content: "";
+    position: absolute;
+    inset: 0.75rem;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.score-circle span {
+    position: relative;
+    z-index: 1;
+}
+
+.display-role {
+    color: var(--brand-dark);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.badge-status,
+.badge-quality {
+    background: #e7f2f3;
+    color: var(--brand-dark);
+    border: 1px solid #cce0e2;
+}
+
+.quality-meter {
+    height: 1.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e8eef0;
+}
+
+.quality-meter-bar {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    background: linear-gradient(90deg, var(--success), var(--accent));
+    color: #fff;
+    font-weight: 700;
+}
+
+.quality-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem;
+}
+
+.quality-check {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f8fafb;
+}
+
+.quality-check-pass {
+    border-left: 4px solid var(--success);
+}
+
+.quality-check-fail {
+    border-left: 4px solid var(--warning);
+}
+
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.85rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.skill-badge-good {
+    background: #e7f6ef;
+    color: #146c43;
+}
+
+.skill-badge-warn {
+    background: #fff3cd;
+    color: #8a5b00;
+}
+
+.skill-badge-neutral {
+    background: #eef3f4;
+    color: #40515a;
+}
+
+.insight-list {
+    padding-left: 1.1rem;
+}
+
+.insight-list li + li {
+    margin-top: 0.5rem;
+}
+
+.recommendation-card {
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f8fafb;
+}
+
+.upload-dropzone {
+    border: 2px dashed #9fb0b7;
+    border-radius: 8px;
+    background: #fff;
+    padding: 2rem;
+}
+
+.resume-text {
+    max-height: 28rem;
+    overflow: auto;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f8fafb;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.footer {
+    background: #102f33;
+    color: #d9e5e7;
+}
+
+@media (max-width: 575.98px) {
+    .score-circle {
+        width: 7.5rem;
+        height: 7.5rem;
+        font-size: 1.8rem;
+    }
+
+    .page-band {
+        padding: 2rem 0;
+    }
+}

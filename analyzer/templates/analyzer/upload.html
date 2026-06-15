@@ -1,0 +1,80 @@
+{% extends 'analyzer/base.html' %}
+
+{% block title %}Upload | AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<section class="page-band">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-2">Upload Resume</h1>
+        <p class="text-secondary mb-0">Submit a PDF resume and optional job description for analysis.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <form class="upload-dropzone" action="{% url 'upload' %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label for="{{ form.job_role.id_for_label }}" class="form-label fw-semibold">{{ form.job_role.label }}</label>
+                        {{ form.job_role }}
+                        <div class="form-text">Choose a predefined role, select Custom / Other Role, or enter a job description.</div>
+                        {% if form.job_role.errors %}
+                            <div class="text-danger small mt-2">{{ form.job_role.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.custom_role_name.id_for_label }}" class="form-label fw-semibold">{{ form.custom_role_name.label }}</label>
+                        {{ form.custom_role_name }}
+                        <div class="form-text">Required only when selecting Custom / Other Role.</div>
+                        {% if form.custom_role_name.errors %}
+                            <div class="text-danger small mt-2">{{ form.custom_role_name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.resume.id_for_label }}" class="form-label fw-semibold">{{ form.resume.label }}</label>
+                        {{ form.resume }}
+                        {% if form.resume.errors %}
+                            <div class="text-danger small mt-2">{{ form.resume.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.job_description.id_for_label }}" class="form-label fw-semibold">{{ form.job_description.label }}</label>
+                        {{ form.job_description }}
+                        <div class="form-text">When provided, keywords from this description are used for ATS scoring and override role skills.</div>
+                        {% if form.job_description.errors %}
+                            <div class="text-danger small mt-2">{{ form.job_description.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg">Analyze Resume</button>
+                </form>
+            </div>
+            <div class="col-lg-5">
+                <div class="result-panel">
+                    <h2 class="h5 mb-3">Upload Details</h2>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item px-0">Only PDF resumes are accepted</li>
+                        <li class="list-group-item px-0">Predefined roles use their own skill lists</li>
+                        <li class="list-group-item px-0">Job descriptions always override dropdown skills</li>
+                        <li class="list-group-item px-0">Custom / Other Role can generate skills from the custom role name</li>
+                        <li class="list-group-item px-0">Uploaded files are saved in <code>media/resumes</code></li>
+                        <li class="list-group-item px-0">Extracted text appears on the result page</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

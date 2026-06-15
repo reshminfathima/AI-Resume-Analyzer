@@ -1,0 +1,218 @@
+{% extends 'analyzer/base.html' %}
+
+{% block title %}ATS Dashboard | AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<section class="page-band">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-2">ATS Resume Dashboard</h1>
+        <p class="text-secondary mb-0">Recruiter-style analysis for {{ selected_role }}.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 mb-4">
+            <div class="col-xl-4 col-lg-5">
+                <div class="metric-card score-summary text-center">
+                    <div class="score-circle mb-3" style="--score: {{ score }}%;">
+                        <span>{{ score }}%</span>
+                    </div>
+                    <h2 class="h5">ATS Score</h2>
+                    <p class="fw-semibold mb-1">{{ matched_skill_count }} / {{ total_required_skill_count }} required skills matched</p>
+                    <span class="badge badge-status">{{ ats_status }}</span>
+                </div>
+            </div>
+            <div class="col-xl-8 col-lg-7">
+                <div class="result-panel h-100">
+                    <h2 class="h5">ATS Explanation</h2>
+                    <p class="mb-3 text-secondary">{{ ats_explanation }}</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge text-bg-secondary">{{ scoring_source }}</span>
+                        <span class="badge text-bg-success">{{ matched_skill_count }} matched</span>
+                        <span class="badge text-bg-warning">{{ missing_skills|length }} missing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-lg-5">
+                <div class="metric-card h-100">
+                    <div class="d-flex justify-content-between gap-3 align-items-start mb-3">
+                        <div>
+                            <h2 class="h5 mb-1">How Good Is Your Resume?</h2>
+                            <p class="text-secondary mb-0">{{ resume_quality.why }}</p>
+                        </div>
+                        <span class="badge badge-quality">{{ resume_quality.rating }}</span>
+                    </div>
+                    <div class="quality-meter" role="progressbar" aria-valuenow="{{ resume_quality.score }}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="quality-meter-bar" style="width: {{ resume_quality.score }}%;">{{ resume_quality.score }}%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="result-panel h-100">
+                    <h2 class="h5">Resume Quality Checks</h2>
+                    <div class="quality-grid">
+                        {% for check in resume_quality.checks %}
+                            <div class="quality-check {% if check.passed %}quality-check-pass{% else %}quality-check-fail{% endif %}">
+                                <span>{{ check.name }}</span>
+                                {% if check.passed %}
+                                    <span class="badge text-bg-success">Good</span>
+                                {% else %}
+                                    <span class="badge text-bg-warning">Improve</span>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 col-xl-4">
+                <div class="metric-card">
+                    <h2 class="h5">Selected Role</h2>
+                    <p class="display-role mb-0">{{ selected_role }}</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="metric-card">
+                    <h2 class="h5">Primary Match</h2>
+                    <p class="display-role mb-0">{{ primary_role_match }}</p>
+                </div>
+            </div>
+            <div class="col-xl-4">
+                <div class="metric-card">
+                    <h2 class="h5">Alternative Roles</h2>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for role in alternative_role_matches %}
+                            <span class="badge text-bg-primary">{{ role }}</span>
+                        {% empty %}
+                            <span class="text-secondary">No strong alternative roles found from matched skills.</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="result-panel">
+                    <h2 class="h5">Required Skills Used for Scoring</h2>
+                    <p class="text-secondary mb-3">The ATS score compares the resume against this required skill list.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for skill in required_skills %}
+                            <span class="skill-badge skill-badge-neutral">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="result-panel">
+                    <h2 class="h5">Matched Skills</h2>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for skill in matched_skills %}
+                            <span class="skill-badge skill-badge-good">{{ skill }}</span>
+                        {% empty %}
+                            <span class="text-secondary">No required skills were found in the resume.</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="result-panel">
+                    <h2 class="h5">Missing Skills</h2>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for skill in missing_skills %}
+                            <span class="skill-badge skill-badge-warn">{{ skill }}</span>
+                        {% empty %}
+                            <span class="text-secondary">No missing skills from the required list.</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if missing_skill_guidance %}
+            <div class="result-panel mb-4">
+                <h2 class="h5 mb-3">Missing Skill Guidance</h2>
+                <div class="row g-3">
+                    {% for item in missing_skill_guidance %}
+                        <div class="col-md-6 col-xl-4">
+                            <div class="recommendation-card">
+                                <span class="badge text-bg-warning mb-2">{{ item.skill }}</span>
+                                <p class="small mb-2"><strong>Why it matters:</strong> {{ item.why }}</p>
+                                <p class="small mb-2"><strong>How to gain it:</strong> {{ item.how }}</p>
+                                <p class="small mb-0"><strong>Suggested certification:</strong> {{ item.certification }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+                <div class="result-panel">
+                    <h2 class="h5">Resume Strengths</h2>
+                    <ul class="insight-list mb-0">
+                        {% for item in resume_strength_items %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="result-panel">
+                    <h2 class="h5">Weak Areas</h2>
+                    <div class="vstack gap-3">
+                        {% for item in weak_areas %}
+                            <div>
+                                <div class="fw-semibold">{{ item.title }}</div>
+                                <p class="text-secondary mb-0 small">{{ item.why }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-panel mb-4">
+            <h2 class="h5 mb-3">Professional Recommendations</h2>
+            <div class="row g-3">
+                {% for item in recommendations %}
+                    <div class="col-md-6 col-xl-4">
+                        <div class="recommendation-card">
+                            <span class="badge text-bg-primary mb-2">{{ item.skill }}</span>
+                            <h3 class="h6">{{ item.title }}</h3>
+                            <p class="mb-0 text-secondary">{{ item.suggestion }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if resume_text %}
+            <div class="result-panel">
+                <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mb-3">
+                    <div>
+                        <h2 class="h5 mb-1">Extracted Resume Text</h2>
+                        {% if resume_file_name %}
+                            <p class="text-secondary mb-0">Source file: {{ resume_file_name }}</p>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'upload' %}" class="btn btn-outline-primary">Upload Another</a>
+                </div>
+                <pre class="resume-text mb-0">{{ resume_text }}</pre>
+            </div>
+        {% else %}
+            <div class="alert alert-info d-flex flex-column flex-md-row justify-content-between gap-3 align-items-md-center">
+                <span>Upload a PDF resume to see extracted text here.</span>
+                <a href="{% url 'upload' %}" class="btn btn-primary">Upload Resume</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
